@@ -1,0 +1,83 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ink: var(--ink);
+  --font-display: "Archivo Black", system-ui, sans-serif;
+  --font-sans: "Hind", system-ui, sans-serif;
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.99 0 0);
+  --foreground: oklch(0.18 0.02 80);
+  --ink: oklch(0.16 0.02 80);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.02 80);
+  --primary: oklch(0.86 0.18 95);          /* taxi yellow */
+  --primary-foreground: oklch(0.16 0.02 80);
+  --secondary: oklch(0.16 0.02 80);        /* deep ink */
+  --secondary-foreground: oklch(0.99 0 0);
+  --muted: oklch(0.96 0.01 90);
+  --muted-foreground: oklch(0.45 0.02 80);
+  --accent: oklch(0.92 0.05 95);
+  --accent-foreground: oklch(0.16 0.02 80);
+  --border: oklch(0.9 0.01 90);
+  --input: oklch(0.94 0.01 90);
+  --ring: oklch(0.86 0.18 95);
+}
+
+@layer base {
+  @font-face {
+    font-family: "Archivo Black";
+    src: url("https://fonts.gstatic.com/s/archivoblack/v21/HTxqL289NzCGg4MzN6KJ7eW6OYuP_x7yx3A.woff2") format("woff2");
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Hind";
+    src: url("https://fonts.gstatic.com/s/hind/v17/5aU19_a8oxmIdGl4Bg.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Hind";
+    src: url("https://fonts.gstatic.com/s/hind/v17/5aU69_a8oxmIRG5yBROzkDM.woff2") format("woff2");
+    font-weight: 600;
+    font-display: swap;
+  }
+
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+}
